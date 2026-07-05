@@ -33,7 +33,7 @@ namespace CUShock.Patches
             while (queue.ContainsKey(durationEnd))
             {
                 durationEnd += UnityEngine.Random.Range(0.1f, 1f) *  duration / 1000f;
-                if (--attempts <= 0)
+                if (attempts-- < 0)
                 {
                     Plugin.Logger.LogError("?????? why is the queue this dense");
                 }

@@ -1,5 +1,4 @@
-﻿using System.Threading;
-using BepInEx;
+﻿using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
 using HarmonyLib;
@@ -182,6 +181,6 @@ public class Plugin : BaseUnityPlugin
         _harmony = new Harmony(MyPluginInfo.PLUGIN_GUID);
         _harmony.PatchAll(typeof(Patches.PatchMain));
 
-        SerialController = new PiShockSerialController("COM3");
+        SerialController = new PiShockSerialController(PortName.Value);
     }
 }
